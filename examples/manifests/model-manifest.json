@@ -1,0 +1,7 @@
+{
+  "manifest_version": "1.0",
+  "model_id": "internal-risk-summarizer-v2",
+  "weights_sha256": "769d474719065fd33b3235ab157e1e31152ad49ffe4425aa7214ddf4c31aa531",
+  "serialization": "safetensors",
+  "signature_algorithm": "hybrid-ed25519-ml-dsa-65"
+}

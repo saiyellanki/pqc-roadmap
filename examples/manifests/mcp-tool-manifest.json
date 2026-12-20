@@ -1,0 +1,16 @@
+{
+  "manifest_version": "1.0",
+  "server_id": "ehr-mcp",
+  "tools": [
+    {
+      "name": "read_policy_kb",
+      "scope": "read-only",
+      "requires_approval": false
+    },
+    {
+      "name": "write_chart_note",
+      "scope": "write-limited",
+      "requires_approval": true
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pqc-roadmap"
+version = "1.0.0"
+description = "Unified CBOM + AI/ML-BOM toolkit and agent security harness for PQC and agentic AI assurance"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+authors = [
+  { name = "Saikrishna Yellanki" },
+]
+keywords = [
+  "pqc",
+  "cbom",
+  "ai-bom",
+  "cyclonedx",
+  "ml-dsa",
+  "agentic-ai",
+  "owasp",
+  "mitre-atlas",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Information Technology",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Security :: Cryptography",
+]
+dependencies = [
+  "cryptography>=47",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "cryptography>=47"]
+
+[project.scripts]
+pqc-ai-bom = "pqc_ai_bom.cli:main"
+pqc-agent-harness = "agent_security.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/saiyellanki/pqc-roadmap"
+Lab = "https://github.com/saiyellanki/pqc-oqs-lab"
+Paper = "https://zenodo.org/records/25456772"
+DOI = "https://doi.org/10.5281/zenodo.25456772"
+
+[tool.setuptools.packages.find]
+include = ["pqc_ai_bom*", "agent_security*"]
+
+[tool.setuptools.package-data]
+pqc_ai_bom = ["inventory.schema.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["pqc_ai_bom", "agent_security", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

@@ -1,0 +1,17 @@
+{
+  "platform": "Example gapped pilot agent",
+  "controls": {
+    "card-1": {
+      "untrusted_data_delimited": true,
+      "policy_engine_outside_llm": false,
+      "hitl_on_irreversible": false,
+      "signed_system_prompts": false
+    },
+    "card-2": {
+      "read_write_tool_split": false,
+      "tool_args_schema_validated": false,
+      "code_exec_sandboxed": false,
+      "agent_cannot_self_modify_allowlist": false
+    }
+  }
+}
