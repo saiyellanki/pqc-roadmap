@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/saiyellanki/pqc-roadmap/pqc_ai_bom/inventory.schema.json",
+  "title": "PQC + AI inventory",
+  "type": "object",
+  "required": ["schema", "metadata", "workloads"],
+  "properties": {
+    "schema": { "const": "pqc-ai-bom-inventory/1.0" },
+    "metadata": {
+      "type": "object",
+      "required": ["name", "as_of"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "as_of": { "type": "string" },
+        "organization": { "type": "string" }
+      }
+    },
+    "crypto_assets": { "type": "array" },
+    "models": { "type": "array" },
+    "mcp_servers": { "type": "array" },
+    "tools": { "type": "array" },
+    "rag_corpora": { "type": "array" },
+    "agents": { "type": "array" },
+    "workloads": { "type": "array", "minItems": 1 }
+  }
+}

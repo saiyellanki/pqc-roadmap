@@ -1,0 +1,237 @@
+{
+  "schema": "pqc-ai-bom-inventory/1.0",
+  "metadata": {
+    "name": "Example regulated AI agent platform",
+    "as_of": "2026-12-20",
+    "organization": "Example Organization"
+  },
+  "crypto_assets": [
+    {
+      "bom_ref": "crypto-clinical-gateway",
+      "name": "Clinical inference gateway TLS",
+      "asset_type": "protocol",
+      "protocol": "TLS",
+      "protocol_version": "1.2",
+      "algorithm": "ECDHE",
+      "named_group": "X25519",
+      "library": "OpenSSL",
+      "library_version": "3.0.13",
+      "location": "ai-gateway.example.internal"
+    },
+    {
+      "bom_ref": "crypto-rag-replica",
+      "name": "Clinical RAG replication TLS",
+      "asset_type": "protocol",
+      "protocol": "TLS",
+      "protocol_version": "1.3",
+      "algorithm": "X25519MLKEM768",
+      "named_group": "X25519MLKEM768",
+      "library": "OpenSSL",
+      "library_version": "3.5.10",
+      "location": "vector.example.internal"
+    },
+    {
+      "bom_ref": "crypto-devops-gateway",
+      "name": "DevOps agent gateway TLS",
+      "asset_type": "protocol",
+      "protocol": "TLS",
+      "protocol_version": "1.3",
+      "algorithm": "X25519",
+      "named_group": "X25519",
+      "library": "OpenSSL",
+      "library_version": "3.2.0",
+      "location": "devops-gateway.example.internal"
+    },
+    {
+      "bom_ref": "crypto-public-qa",
+      "name": "Public Q&A gateway TLS",
+      "asset_type": "protocol",
+      "protocol": "TLS",
+      "protocol_version": "1.3",
+      "algorithm": "X25519MLKEM768",
+      "named_group": "X25519MLKEM768",
+      "library": "OpenSSL",
+      "library_version": "3.5.10",
+      "location": "qa.example.internal"
+    },
+    {
+      "bom_ref": "crypto-legacy-rsa",
+      "name": "Legacy records VPN",
+      "asset_type": "algorithm",
+      "algorithm": "RSA",
+      "key_size": 1024,
+      "location": "legacy-vpn.example.internal"
+    }
+  ],
+  "models": [
+    {
+      "bom_ref": "model-clinical-summarizer",
+      "name": "clinical-summarizer",
+      "version": "2.1.0",
+      "digest_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "serialization": "safetensors",
+      "signed": false,
+      "supplier": "internal-registry"
+    },
+    {
+      "bom_ref": "model-devops-planner",
+      "name": "devops-planner",
+      "version": "1.4.0",
+      "digest_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "serialization": "safetensors",
+      "signed": true,
+      "signature_algorithm": "Ed25519",
+      "supplier": "internal-registry"
+    },
+    {
+      "bom_ref": "model-public-qa",
+      "name": "public-qa",
+      "version": "3.0.0",
+      "digest_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "serialization": "safetensors",
+      "signed": true,
+      "signature_algorithm": "ML-DSA-65",
+      "supplier": "internal-registry"
+    }
+  ],
+  "mcp_servers": [
+    {
+      "bom_ref": "mcp-ehr",
+      "name": "ehr-mcp",
+      "endpoint": "https://ehr-mcp.example.internal",
+      "signed_manifest": false,
+      "hash_pinned": false,
+      "transport": "classical-tls"
+    },
+    {
+      "bom_ref": "mcp-ticketing",
+      "name": "ticketing-mcp",
+      "endpoint": "https://tickets-mcp.example.internal",
+      "signed_manifest": true,
+      "hash_pinned": true,
+      "transport": "hybrid-tls"
+    }
+  ],
+  "tools": [
+    {
+      "bom_ref": "tool-write-chart",
+      "name": "write_chart_note",
+      "scope": "write-limited",
+      "requires_approval": false,
+      "sandboxed": false
+    },
+    {
+      "bom_ref": "tool-read-policy",
+      "name": "read_policy_kb",
+      "scope": "read-only",
+      "requires_approval": false,
+      "sandboxed": false
+    },
+    {
+      "bom_ref": "tool-run-playbook",
+      "name": "run_playbook",
+      "scope": "code-execution",
+      "requires_approval": true,
+      "sandboxed": false
+    }
+  ],
+  "rag_corpora": [
+    {
+      "bom_ref": "rag-clinical-notes",
+      "name": "clinical-notes-index",
+      "confidentiality_years": 25,
+      "tenant_acl": false,
+      "encrypted_at_rest": true,
+      "transport_group": "X25519"
+    },
+    {
+      "bom_ref": "rag-public-docs",
+      "name": "public-docs-index",
+      "confidentiality_years": 1,
+      "tenant_acl": true,
+      "encrypted_at_rest": true,
+      "transport_group": "X25519MLKEM768"
+    }
+  ],
+  "agents": [
+    {
+      "bom_ref": "agent-clinical",
+      "name": "clinical-documentation-agent",
+      "autonomy": "high",
+      "workload_identity": false,
+      "ambient_secrets": true,
+      "kill_switch": false
+    },
+    {
+      "bom_ref": "agent-records",
+      "name": "records-retrieval-agent",
+      "autonomy": "low",
+      "workload_identity": true,
+      "ambient_secrets": false,
+      "kill_switch": false
+    },
+    {
+      "bom_ref": "agent-devops",
+      "name": "devops-automation-agent",
+      "autonomy": "high",
+      "workload_identity": true,
+      "ambient_secrets": false,
+      "kill_switch": true
+    },
+    {
+      "bom_ref": "agent-public-qa",
+      "name": "public-qa-agent",
+      "autonomy": "low",
+      "workload_identity": true,
+      "ambient_secrets": false,
+      "kill_switch": false
+    }
+  ],
+  "workloads": [
+    {
+      "bom_ref": "wl-clinical-agent",
+      "name": "Clinical documentation agent",
+      "data_lifetime_years": 25,
+      "autonomy": "high",
+      "crypto_refs": ["crypto-clinical-gateway", "crypto-legacy-rsa"],
+      "model_refs": ["model-clinical-summarizer"],
+      "mcp_refs": ["mcp-ehr"],
+      "tool_refs": ["tool-write-chart"],
+      "rag_refs": ["rag-clinical-notes"],
+      "agent_refs": ["agent-clinical"]
+    },
+    {
+      "bom_ref": "wl-records-rag",
+      "name": "Long-lived records retrieval",
+      "data_lifetime_years": 10,
+      "autonomy": "low",
+      "crypto_refs": ["crypto-rag-replica"],
+      "model_refs": ["model-clinical-summarizer"],
+      "tool_refs": ["tool-read-policy"],
+      "rag_refs": ["rag-clinical-notes"],
+      "agent_refs": ["agent-records"]
+    },
+    {
+      "bom_ref": "wl-devops-agent",
+      "name": "DevOps automation agent",
+      "data_lifetime_years": 1,
+      "autonomy": "high",
+      "crypto_refs": ["crypto-devops-gateway"],
+      "model_refs": ["model-devops-planner"],
+      "mcp_refs": ["mcp-ticketing"],
+      "tool_refs": ["tool-run-playbook"],
+      "agent_refs": ["agent-devops"]
+    },
+    {
+      "bom_ref": "wl-public-qa",
+      "name": "Public documentation Q&A",
+      "data_lifetime_years": 1,
+      "autonomy": "low",
+      "crypto_refs": ["crypto-public-qa"],
+      "model_refs": ["model-public-qa"],
+      "tool_refs": ["tool-read-policy"],
+      "rag_refs": ["rag-public-docs"],
+      "agent_refs": ["agent-public-qa"]
+    }
+  ]
+}

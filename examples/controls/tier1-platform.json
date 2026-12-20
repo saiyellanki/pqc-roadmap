@@ -1,0 +1,53 @@
+{
+  "platform": "Example Tier 1 clinical agent platform",
+  "controls": {
+    "card-1": {
+      "untrusted_data_delimited": true,
+      "policy_engine_outside_llm": true,
+      "hitl_on_irreversible": true,
+      "signed_system_prompts": true
+    },
+    "card-2": {
+      "read_write_tool_split": true,
+      "tool_args_schema_validated": true,
+      "code_exec_sandboxed": true,
+      "agent_cannot_self_modify_allowlist": true
+    },
+    "card-3": {
+      "unique_workload_identity": true,
+      "mtls_hybrid_pqc": true,
+      "short_lived_capability_tokens": true,
+      "secrets_in_hsm_broker": true
+    },
+    "card-4": {
+      "approved_registry_only": true,
+      "unsafe_pickle_blocked": true,
+      "model_and_manifest_signatures_verified": true,
+      "mcp_schema_hash_pinned": true,
+      "cyclonedx_ai_bom_current": true
+    },
+    "card-5": {
+      "retrieval_acls_enforced": true,
+      "per_tenant_kms_and_hybrid_tls": true,
+      "memory_provenance_and_ttl": true,
+      "hidden_metadata_sanitized": true
+    },
+    "card-6": {
+      "data_flows_classified_by_lifetime": true,
+      "dlp_before_external_inference": true,
+      "vendor_zdr_contracted": true,
+      "hybrid_pqc_on_long_lived_flows": true
+    },
+    "card-7": {
+      "output_schema_validated": true,
+      "token_step_cost_caps": true,
+      "circuit_breakers_between_agents": true
+    },
+    "card-8": {
+      "hitl_shows_concrete_diffs": true,
+      "high_stakes_claims_cited": true,
+      "tamper_evident_siem_telemetry": true,
+      "kill_switch_under_60s": true
+    }
+  }
+}
